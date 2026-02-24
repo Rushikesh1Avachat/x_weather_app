@@ -37,21 +37,21 @@ const WeatherApp = () => {
 
   return (
     <Container maxWidth="md" className="app-container">
-      <Typography variant="h2" className="title" >
+      <Typography variant="h2" className="title">
         Weather App
       </Typography>
 
-      <div className="search-box" style={{ marginTop:'40px'}}>
+      <div className="search-box">
         <input
           type="text"
           value={city}
-          placeholder="Enter city name"
+          placeholder="Enter city"   
           onChange={(e) => setCity(e.target.value)}
         />
         <button onClick={fetchWeather}>Search</button>
       </div>
 
-      {loading && <Typography>Loading data...</Typography>}
+      {loading && <Typography>Loading...</Typography>} {/* FIXED */}
 
       {weather && !loading && (
         <Card className="weather-main-card">
@@ -62,31 +62,23 @@ const WeatherApp = () => {
 
             <div className="weather-grid">
               <div className="weather-item">
-                <Typography variant="subtitle1">Temperature</Typography>
-                <Typography variant="h6">
-                  {weather.current.temp_c}°C
-                </Typography>
+                <Typography>Temperature:</Typography> {/* FIXED */}
+                <Typography>{weather.current.temp_c}°C</Typography>
               </div>
 
               <div className="weather-item">
-                <Typography variant="subtitle1">Humidity</Typography>
-                <Typography variant="h6">
-                  {weather.current.humidity}%
-                </Typography>
+                <Typography>Humidity:</Typography> {/* FIXED */}
+                <Typography>{weather.current.humidity}%</Typography>
               </div>
 
               <div className="weather-item">
-                <Typography variant="subtitle1">Condition</Typography>
-                <Typography variant="h6">
-                  {weather.current.condition.text}
-                </Typography>
+                <Typography>Condition:</Typography> {/* FIXED */}
+                <Typography>{weather.current.condition.text}</Typography>
               </div>
 
               <div className="weather-item">
-                <Typography variant="subtitle1">Wind Speed</Typography>
-                <Typography variant="h6">
-                  {weather.current.wind_kph} kph
-                </Typography>
+                <Typography>Wind Speed:</Typography> {/* FIXED */}
+                <Typography>{weather.current.wind_kph} kph</Typography>
               </div>
             </div>
           </CardContent>
