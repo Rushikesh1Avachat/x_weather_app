@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { Card, CardContent, Typography, Container } from "@mui/material";
+import { Container, Grid, Card, CardContent, Typography, Box } from "@mui/material";
 import "./WeatherApp.css";
 
 const API_KEY = process.env.REACT_APP_WEATHER_API_KEY;
@@ -13,76 +13,66 @@ const WeatherApp = () => {
   const fetchWeather = async () => {
     if (!city.trim()) return;
 
+    setLoading(true);
     try {
-      setLoading(true);
-      setWeather(null);
-
-      const response = await axios.get(
-        "https://api.weatherapi.com/v1/current.json",
-        {
-          params: {
-            key: API_KEY,
-            q: city,
-          },
-        }
-      );
-
+      const response = await axios.get("https://api.weatherapi.com/v1/current.json", {
+        params: { key: API_KEY, q: city },
+      });
       setWeather(response.data);
     } catch (error) {
+      // Requirement: Trigger alert on invalid city
       alert("Failed to fetch weather data");
+      setWeather(null); // Clear previous results on error
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <Container maxWidth="md" className="app-container">
-      <Typography variant="h2" className="title">
-        Weather App
-      </Typography>
-
-      <div className="search-box">
+    <Container maxWidth="md" sx={{ textAlign: "center", mt: 5 }}>
+      <Box className="search-box" sx={{ mb: 4, display: "flex", justifyContent: "center", gap: 1 }}>
+        {/* Requirement: Use an 'input' element */}
         <input
           type="text"
           value={city}
-          placeholder="Enter city"   
+          placeholder="Enter city"
           onChange={(e) => setCity(e.target.value)}
+          className="search-input"
         />
-        <button onClick={fetchWeather}>Search</button>
-      </div>
+        {/* Requirement: Use a 'button' element */}
+        <button onClick={fetchWeather} className="search-button">
+          Search
+        </button>
+      </Box>
 
-      {loading && <Typography>Loading...</Typography>} {/* FIXED */}
+      {/* Requirement: Use a 'p' element for loading text */}
+      {loading && <p>Loading data...</p>}
 
-      {weather && !loading && (
-        <Card className="weather-main-card">
-          <CardContent>
-            <Typography variant="h5" className="city-name">
-              {weather.location.name}, {weather.location.country}
-            </Typography>
-
-            <div className="weather-grid">
-              <div className="weather-item">
-                <Typography>Temperature:</Typography> {/* FIXED */}
-                <Typography>{weather.current.temp_c}°C</Typography>
-              </div>
-
-              <div className="weather-item">
-                <Typography>Humidity:</Typography> {/* FIXED */}
-                <Typography>{weather.current.humidity}%</Typography>
-              </div>
-
-              <div className="weather-item">
-                <Typography>Condition:</Typography> {/* FIXED */}
-                <Typography>{weather.current.condition.text}</Typography>
-              </div>
-
-              <div className="weather-item">
-                <Typography>Wind Speed:</Typography> {/* FIXED */}
-                <Typography>{weather.current.wind_kph} kph</Typography>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+      {!loading && weather && (
+        <div className="weather-cards">
+          <Grid container spacing={2} justifyContent="center">
+            {[
+              { label: "Temperature", value: `${weather.current.temp_c}°C` },
+              { label: "Humidity", value: `${weather.current.humidity}%` },
+              { label: "Condition", value: weather.current.condition.text },
+              { label: "Wind Speed", value: `${weather.current.wind_kph} kph` },
+            ].map((data, index) => (
+              <Grid item xs={12} sm={6} md={3} key={index}>
+                {/* Requirement: 'weather-card' class on the card */}
+                <Card className="weather-card" elevation={3}>
+                  <CardContent>
+                    <Typography variant="h6" sx={{ fontWeight: "bold", mb: 1 }}>
+                      {data.label}
+                    </Typography>
+                    <Typography variant="body1">
+                      {data.value}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </div>
       )}
     </Container>
   );
